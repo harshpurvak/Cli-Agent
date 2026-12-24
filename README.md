@@ -1,5 +1,9 @@
 # cli-agent
 
+A cli based chat with memory, use in terminal
+
+
+
 To install dependencies:
 
 ```bash
