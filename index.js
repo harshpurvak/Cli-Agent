@@ -19,7 +19,16 @@ while(true){
 
 const userInput = await readline.question("enter you input: ")
 
-const response = await model.invoke(userInput)
+const stream = await model.stream([
+    {
+        role: "user",
+        content: userInput
+    }
+])
 
-console.log(response.content)
+    for await (const chunk of stream){
+        process.stdout.write(chunk.content)
+    }
+
+    process.stdout.write("\n")
 }
